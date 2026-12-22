@@ -169,7 +169,7 @@ setup/reproduction rather than duplicating commands here.
 
 ## Latest optional improvement checkpoint: 2026-10-26
 
-See `docs/pending-issue-audit-20261026.md` for the current audit of nine abstentions
+See [archived pending-issue-audit-20261026.md](https://github.com/sharanjaikumar11/financebench-grounded-rag/blob/3868e9e0c865cb8aaeda80cf2872b9a8c306d305/docs/pending-issue-audit-20261026.md) for the current audit of nine abstentions
 and eight answered citation-location failures. Source repair, generic financial
 aliases, opt-in `OPERAND_COVERAGE`, main-statement row selection, adjacent context
 retention and per-filing acquisition evidence fixes are implemented. The final
@@ -190,14 +190,14 @@ cases (nine prior abstentions plus Best Buy), four answers and six abstentions,
 with 4/10 strict citation-location matches. This is not a new full-set score.
 Kraft Heinz now correctly returns 6.25; AES ROA remains a reference-basis mismatch,
 and AMCOR answers only the supported FY2023 portion. Signed-operand, formula and
-source-assignment errors remain. See `docs/targeted-generation-results-20261026.md`.
+source-assignment errors remain. See [archived targeted-generation-results-20261026.md](https://github.com/sharanjaikumar11/financebench-grounded-rag/blob/3868e9e0c865cb8aaeda80cf2872b9a8c306d305/docs/targeted-generation-results-20261026.md).
 Do not rerun all 50 until targeted generation reliability is addressed.
 
 Latest follow-up: targeted v2 returned eight answers, two abstentions and 8/10
 citation-location matches. `FINANCIAL_DECIMAL_INPUT=1` now parses strict comma and
 parenthesis numeric notation; offline replay recovers Activision at 1.9%, leaving
 3M as the only validation abstention. No new full-set or semantic score is claimed.
-261 unit tests pass. See `docs/targeted-v2-review-and-decimal-input.md` for remaining
+261 unit tests pass. See [archived targeted-v2-review-and-decimal-input.md](https://github.com/sharanjaikumar11/financebench-grounded-rag/blob/3868e9e0c865cb8aaeda80cf2872b9a8c306d305/docs/targeted-v2-review-and-decimal-input.md) for remaining
 AES basis/denominator issues, AMCOR partial coverage and Best Buy absence claims.
 
 Next checkpoint: opt-in `ABSENCE_VALIDATION` now rejects recognized categorical
@@ -205,23 +205,23 @@ acquisition-absence claims without explicit dated supporting quotes. Offline v2
 replay with decimal parsing retains Activision but rejects Best Buy's unsupported
 absence claims (eight cases accepted, not eight adjudicated correct). 268 unit
 tests pass. The targeted launcher enables the new flag; v3 preflight passed.
-See `docs/acquisition-absence-validation.md`. No full evaluation was run.
+See [archived acquisition-absence-validation.md](https://github.com/sharanjaikumar11/financebench-grounded-rag/blob/3868e9e0c865cb8aaeda80cf2872b9a8c306d305/docs/acquisition-absence-validation.md). No full evaluation was run.
 
 28 October checkpoint: v3 returned three answers, six abstentions and one provider
-error (see `docs/targeted-v3-review.md`). Local fixes now accept bounded mixed-case
+error (see [archived targeted-v3-review.md](https://github.com/sharanjaikumar11/financebench-grounded-rag/blob/3868e9e0c865cb8aaeda80cf2872b9a8c306d305/docs/targeted-v3-review.md)). Local fixes now accept bounded mixed-case
 calculation names, increase structured output to 4096 tokens and record safe
 provider diagnostics. All 282 unit tests and changed-file Ruff checks pass.
 Offline v3 replay recovers Adobe and Kraft (five accepted cases, not measured
 accuracy); v2 replay under its original flags retains its eight accepted cases.
-No live evaluation was launched. See `docs/targeted-local-fixes-20261028.md`.
+No live evaluation was launched. See [archived targeted-local-fixes-20261028.md](https://github.com/sharanjaikumar11/financebench-grounded-rag/blob/3868e9e0c865cb8aaeda80cf2872b9a8c306d305/docs/targeted-local-fixes-20261028.md).
 
 Targeted v4 subsequently completed: eight answers, two abstentions, no provider
 errors and 8/10 citation-location matches; answer accuracy remains unreviewed.
 Generic evidence-link repair now reports verified candidate quote indices and
 clarifies ratio units/denominator conventions. 283 unit tests and Ruff pass;
 offline hints locate the three mislinked capex operands. No live test of these
-latest prompts yet. See `docs/evidence-link-repair-20261028.md` and
-`docs/targeted-v4-review.md`. AES definition ambiguity and 3M abstention remain.
+latest prompts yet. See [archived evidence-link-repair-20261028.md](https://github.com/sharanjaikumar11/financebench-grounded-rag/blob/3868e9e0c865cb8aaeda80cf2872b9a8c306d305/docs/evidence-link-repair-20261028.md) and
+[archived targeted-v4-review.md](https://github.com/sharanjaikumar11/financebench-grounded-rag/blob/3868e9e0c865cb8aaeda80cf2872b9a8c306d305/docs/targeted-v4-review.md). AES definition ambiguity and 3M abstention remain.
 
 Full run `generation_50_20261028_130232.json`: 46 answers, four abstentions, no
 provider errors, 35/50 citation-location matches, 50/50 filing hits and 47/49
@@ -229,7 +229,7 @@ labelled-page hits. Answer accuracy remains unreviewed. Generic direction checki
 now rejects Verizon's numerically contradictory increase claim; offline replay
 retains 45 other answers. Repair format/header guidance strengthened. 290 unit
 tests and Ruff pass; no live run after these changes. See
-`docs/full-run-validation-fixes-20261028.md` for scope and remaining issues.
+[archived full-run-validation-fixes-20261028.md](https://github.com/sharanjaikumar11/financebench-grounded-rag/blob/3868e9e0c865cb8aaeda80cf2872b9a8c306d305/docs/full-run-validation-fixes-20261028.md) for scope and remaining issues.
 
 Documentation reconciled 28 October through latest full run and agent answer
 review: README, architecture, technical decisions, experiment report and failure
@@ -239,4 +239,4 @@ six unsuccessful, two AES definition decisions open; final accuracy unset.
 Demo AppTest startup, missing-key handling, saved-answer rendering and actual PDF
 HTTP delivery pass outside the socket-restricted sandbox; 290 unit tests pass.
 Fresh live demo generation and visual PDF page navigation were not tested.
-See `docs/demo-verification-20261028.md`. No new generation or Git push performed.
+See [archived demo-verification-20261028.md](https://github.com/sharanjaikumar11/financebench-grounded-rag/blob/3868e9e0c865cb8aaeda80cf2872b9a8c306d305/docs/demo-verification-20261028.md). No new generation or Git push performed.

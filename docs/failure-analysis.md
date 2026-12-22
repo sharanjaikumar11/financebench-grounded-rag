@@ -30,7 +30,7 @@ unhelpful provider errors. Source links now serve actual PDFs over loopback HTTP
 Arithmetic and provenance validation still do not prove every claim's meaning.
 
 Read [case-level answer review](answer-review-20261028.md) for the scoring rubric.
-The [demo smoke checks](demo-verification-20261028.md) passed startup, error handling,
+The [demo smoke checks](https://github.com/sharanjaikumar11/financebench-grounded-rag/blob/3868e9e0c865cb8aaeda80cf2872b9a8c306d305/docs/demo-verification-20261028.md) passed startup, error handling,
 saved-answer display and PDF delivery. Fresh live demo generation remains unchecked
 because this process has no provider key; do not confuse it with saved-run review.
 

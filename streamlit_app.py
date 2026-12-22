@@ -19,12 +19,14 @@ from rag_system.generation.answering import (
     GeminiAnswerProvider,
     GroqAnswerProvider,
     GroundedAnswerGenerator,
+    UnavailableAnswerProvider,
 )
 from rag_system.ingestion.pipeline import DocumentIngestor, DocumentRegistry
 from rag_system.retrieval.embeddings import SentenceTransformerEmbeddingProvider
 from rag_system.retrieval.retriever import HybridRetriever
 from rag_system.retrieval.vector_store import SQLiteVectorStore
 from rag_system.services.query import RAGQueryService
+from rag_system.services.uploads import save_pdf_upload
 
 INDEX_DIRECTORY = "data/processed/local_sentence_transformers"
 SOURCE_DIRECTORY = Path("data/raw/financebench/pdfs").resolve()
@@ -49,6 +51,18 @@ def retriever() -> HybridRetriever:
     return HybridRetriever(
         SentenceTransformerEmbeddingProvider(),
         SQLiteVectorStore(storage / "vectors.sqlite3"),
+    )
+
+
+@st.cache_resource
+def indexing_service() -> RAGQueryService:
+    storage = Path(INDEX_DIRECTORY)
+    return RAGQueryService(
+        ingestor=DocumentIngestor(DocumentRegistry(storage / "documents.sqlite3")),
+        chunker=FixedTokenChunker(200, 40),
+        retriever=retriever(),
+        answer_generator=GroundedAnswerGenerator(UnavailableAnswerProvider()),
+        top_k=3,
     )
 
 
@@ -190,7 +204,22 @@ with st.sidebar:
         f"**Generation:** {Settings.from_environment().answer_provider.title()}, temperature 0"
     )
     st.divider()
-    st.caption("Answers include only sources retrieved from the selected FinanceBench filing.")
+    st.caption("Answers cite sources from the shared local index, including uploaded PDFs.")
+    st.divider()
+    st.subheader("Add PDFs")
+    uploads = st.file_uploader("Choose PDFs", type=["pdf"], accept_multiple_files=True)
+    st.caption("Up to 50 MB each. Text PDFs work best; scanned files may need OCR.")
+    if st.button("Index uploaded PDFs", disabled=not uploads):
+        for uploaded in uploads:
+            try:
+                with st.spinner(f"Indexing {uploaded.name}..."):
+                    path = save_pdf_upload(SOURCE_DIRECTORY, uploaded.name, uploaded.getvalue())
+                    result = indexing_service().index_document(path)
+                st.success(f"{path.name}: {result.status} ({result.chunk_count} chunks)")
+            except Exception:
+                st.error(
+                    f"Could not index {uploaded.name}. Check that it is a readable text PDF and the local embedding model is available. You can retry indexing."
+                )
 
 if "messages" not in st.session_state:
     st.session_state.messages = []

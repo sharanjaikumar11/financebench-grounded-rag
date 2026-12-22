@@ -76,7 +76,7 @@ provisional where reference-page policy is not reviewed. It is not claim support
 
 ## Pending, not hidden
 
-- Complete the reference/calculation review documented in expanded-rubric-review.md.
+- Complete the reference/calculation review documented in the [archived rubric review](https://github.com/sharanjaikumar11/financebench-grounded-rag/blob/3868e9e0c865cb8aaeda80cf2872b9a8c306d305/docs/expanded-rubric-review.md).
 - Resolve multi-year completeness, ambiguous ratios, percentage-point semantics
   and duplicate coverage; do not select replacements based on generated success.
 - Record reference dispositions separately before examining model answers where

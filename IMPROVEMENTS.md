@@ -48,10 +48,10 @@ Citation-failure audit: all 16 failures are classified; nine answered failures
 have quotes located in the cited PDFs, but semantic/alternative-reference review
 remains pending. An opt-in verbatim-source repair experiment is implemented with
 unchanged validation. No new live accuracy score is claimed; see
-[citation failure audit](docs/citation-failure-audit.md).
+[citation failure audit](https://github.com/sharanjaikumar11/financebench-grounded-rag/blob/3868e9e0c865cb8aaeda80cf2872b9a8c306d305/docs/citation-failure-audit.md).
 
 Expanded reference review has started: a 50-entry non-scoring ledger and
-[rubric findings](docs/expanded-rubric-review.md) now record duplicate questions,
+[rubric findings](https://github.com/sharanjaikumar11/financebench-grounded-rag/blob/3868e9e0c865cb8aaeda80cf2872b9a8c306d305/docs/expanded-rubric-review.md) now record duplicate questions,
 ambiguous ratio/percentage definitions and incomplete multi-year references.
 No cases were promoted or removed. Full source/calculation review and versioned
 rubric implementation remain pending before live generation.
@@ -72,7 +72,7 @@ Update 2026-10-25: opt-in bounded-context diversity now recovers all five page
 hits previously dropped from the saved K=5 retrieval context: **40/49 to 45/49**,
 with no page-hit regressions and the same nine-chunk cap. Original-11 coverage is
 preserved. This is retrieval replay, not a new answer/citation score. See
-[context retention improvement](docs/context-retention-improvement.md).
+[context retention improvement](https://github.com/sharanjaikumar11/financebench-grounded-rag/blob/3868e9e0c865cb8aaeda80cf2872b9a8c306d305/docs/context-retention-improvement.md).
 Default context selection remains unchanged pending live validation.
 
 Optional follow-up: expanded rubric review before any 50-case generation score,
@@ -80,43 +80,43 @@ held-out/unanswerable evaluations, repeated runs and bounded-context retention.
 Submission closure (presentation, demo/setup checks and publication) is tracked
 separately in the [delivery checklist](deliverables/SUBMISSION_GUIDE.md).
 
-Update 2026-10-26: [period validation and source repair](docs/period-validation-and-source-repair.md)
+Update 2026-10-26: [period validation and source repair](https://github.com/sharanjaikumar11/financebench-grounded-rag/blob/3868e9e0c865cb8aaeda80cf2872b9a8c306d305/docs/period-validation-and-source-repair.md)
 adds exact-source repair hints and opt-in dated-heading conflict checks. Offline
 replay rejects one confirmed wrong-period calculation; 41 other saved answers
 remain accepted. This is not a new live accuracy score. 229 unit tests pass.
 
-The subsequent [live period-validation comparison](docs/period-validation-live-results.md)
+The subsequent [live period-validation comparison](https://github.com/sharanjaikumar11/financebench-grounded-rag/blob/3868e9e0c865cb8aaeda80cf2872b9a8c306d305/docs/period-validation-live-results.md)
 completed all 50 cases: 41 answers, nine abstentions, and 33/50 strict citation
 location matches. The one lost match is the correctly blocked wrong-year answer.
 Adobe's source-assignment failure remains; reviewed answer accuracy is pending.
 
-[Source-window repair](docs/source-window-repair.md) now repeats actual matching
+[Source-window repair](https://github.com/sharanjaikumar11/financebench-grounded-rag/blob/3868e9e0c865cb8aaeda80cf2872b9a8c306d305/docs/source-window-repair.md) now repeats actual matching
 sources first, within a bounded copy-check section. Offline inspection covered
 all seven saved quote failures; 231 unit tests pass. Live recovery is unmeasured.
 
-[Pre-generation issue audit](docs/pending-issue-audit-20261026.md) covers all nine
+[Pre-generation issue audit](https://github.com/sharanjaikumar11/financebench-grounded-rag/blob/3868e9e0c865cb8aaeda80cf2872b9a8c306d305/docs/pending-issue-audit-20261026.md) covers all nine
 abstentions and eight answered citation-location failures. Generic operand and
 statement-context selection, transaction fallback and prompt consistency fixes
 are implemented. 238 unit tests pass. Offline results and unresolved rubric/model
 validation limits are recorded separately; no new generation accuracy is claimed.
 
-[Structured repair diagnostics](docs/structured-repair-diagnostics.md) now identify
+[Structured repair diagnostics](https://github.com/sharanjaikumar11/financebench-grounded-rag/blob/3868e9e0c865cb8aaeda80cf2872b9a8c306d305/docs/structured-repair-diagnostics.md) now identify
 specific signed-operand, decimal, name and formula errors together. Saved-response
 replay preserves all validation decisions; 245 unit tests pass. Targeted live
 verification is required before claiming recovery or running the full evaluation.
 
-[Targeted v2 review](docs/targeted-v2-review-and-decimal-input.md): live subset has
+[Targeted v2 review](https://github.com/sharanjaikumar11/financebench-grounded-rag/blob/3868e9e0c865cb8aaeda80cf2872b9a8c306d305/docs/targeted-v2-review-and-decimal-input.md): live subset has
 eight answers and 8/10 citation-location matches. Opt-in financial decimal parsing
 accepts Activision's already-saved repaired formula offline (1.9%), while retaining
 sign and quote checks. 261 tests pass. AES definitions and acquisition completeness
 remain unresolved; nine accepted replay cases do not mean 90% answer accuracy.
 
-[Acquisition absence validation](docs/acquisition-absence-validation.md) rejects
+[Acquisition absence validation](https://github.com/sharanjaikumar11/financebench-grounded-rag/blob/3868e9e0c865cb8aaeda80cf2872b9a8c306d305/docs/acquisition-absence-validation.md) rejects
 recognized unsupported no-acquisition claims rather than treating zero cash flow
 as proof. Replay blocks Best Buy's unsupported claims while retaining Activision;
 268 unit tests pass. Semantic completeness and ambiguous definitions remain open.
 
-[Targeted local fixes](docs/targeted-local-fixes-20261028.md): safe mixed-case
+[Targeted local fixes](https://github.com/sharanjaikumar11/financebench-grounded-rag/blob/3868e9e0c865cb8aaeda80cf2872b9a8c306d305/docs/targeted-local-fixes-20261028.md): safe mixed-case
 calculation names, a larger bounded structured-output budget and safe provider
 diagnostics. 282 unit tests pass. Offline v3 replay recovers two responses;
 this is validator coverage, not new answer/citation accuracy.

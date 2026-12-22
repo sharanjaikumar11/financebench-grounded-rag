@@ -38,7 +38,17 @@ python -m streamlit run streamlit_app.py
 
 Open **http://localhost:8501** or the local URL printed by Streamlit.
 
-### 4. Check a response
+### 4. Add PDFs in Streamlit
+
+1. In the sidebar, open **Add PDFs** and select **Choose PDFs**.
+2. Select one or more text PDFs (up to 50 MB each), then click **Index uploaded PDFs**.
+3. Check each file's status and chunk count before asking a question. A duplicate is already indexed.
+
+Files persist in **data/raw/financebench/pdfs** and use the same local index as the original filings.
+Anyone using this app instance can query them. Gemini may receive relevant passages when answering questions.
+Only upload documents you are allowed to share. Unlock password-protected PDFs and run OCR on image-only scans first.
+
+### 5. Check a response
 
 **Question**   What was Best Buy's year-end FY2019 inventory balance in USD millions?
 

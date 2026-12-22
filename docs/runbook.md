@@ -42,7 +42,7 @@ provider replies were not recorded. These diagnostics do not change acceptance
 rules or certify semantic support. Plain-text mode retains its legacy behavior
 and does not provide attempt-level validation diagnostics.
 
-See [the page-label audit](page-label-audit.md) for corrected evaluation pages.
+See [the page-label audit](https://github.com/sharanjaikumar11/financebench-grounded-rag/blob/3868e9e0c865cb8aaeda80cf2872b9a8c306d305/docs/page-label-audit.md) for corrected evaluation pages.
 
 The project environment was repaired using the available Python 3.12 runtime.
 Activate it with `.\.venv\Scripts\Activate.ps1`, or invoke
